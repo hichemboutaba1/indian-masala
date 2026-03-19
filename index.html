@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Masala — Saveurs Authentiques de l'Inde</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --gold-light: #E8C972;
+    --gold-dim: #A07D2E;
+    --black: #0A0A0A;
+    --black-soft: #141414;
+    --black-card: #1A1A1A;
+    --cream: #F5E6C8;
+    --cream-dim: #C9B897;
+    --white: #FAFAF5;
+    --red: #C0392B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ========== PRELOADER ========== */
+  .preloader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  .preloader.hidden { opacity: 0; visibility: hidden; }
+  .preloader-icon {
+    width: 60px; height: 60px;
+    border: 2px solid var(--gold-dim);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,168,67,0.1);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    padding: 0.8rem 3rem;
+    background: rgba(10,10,10,0.95);
+    border-bottom-color: rgba(212,168,67,0.25);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .nav-brand span { color: var(--white); font-weight: 400; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream-dim); text-decoration: none;
+    font-size: 0.85rem; font-weight: 300;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-toggle { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .nav-toggle span {
+    width: 24px; height: 1.5px; background: var(--gold);
+    transition: all 0.3s ease;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(212,168,67,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(212,168,67,0.04) 0%, transparent 60%),
+      var(--black);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L30 60M0 30L60 30' stroke='%23D4A843' stroke-opacity='0.03' stroke-width='0.5'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-ornament {
+    position: absolute;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(212,168,67,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-ornament:nth-child(1) { top: 10%; left: -5%; }
+  .hero-ornament:nth-child(2) { bottom: 5%; right: -8%; width: 400px; height: 400px; }
+
+  .hero-content { position: relative; z-index: 2; padding: 2rem; }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 300;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,168,67,0.3);
+    padding: 0.5rem 1.5rem;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 0.3em;
+    opacity: 0; animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300; font-style: italic;
+    color: var(--cream-dim);
+    margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadeUp 0.8s ease 1.1s forwards;
+  }
+  .btn {
+    padding: 0.9rem 2.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem; font-weight: 400;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    box-shadow: 0 0 30px rgba(212,168,67,0.3);
+  }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+  }
+  .btn-outline:hover {
+    background: rgba(212,168,67,0.1);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--gold-dim);
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0; animation: fadeUp 0.8s ease 1.4s forwards;
+  }
+  .hero-scroll .line {
+    width: 1px; height: 40px; background: var(--gold-dim);
+    animation: scrollLine 2s ease infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 7rem 2rem; }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 300;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 300; font-style: italic;
+    color: var(--cream-dim);
+    text-align: center;
+    max-width: 500px; margin: 0 auto 4rem;
+  }
+  .gold-line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto 2rem;
+  }
+
+  /* ========== ABOUT ========== */
+  .about {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212,168,67,0.04) 0%, transparent 50%),
+      var(--black-soft);
+  }
+  .about-grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.5rem; text-align: center;
+  }
+  .about-item {
+    padding: 2rem 1rem;
+    border: 1px solid rgba(212,168,67,0.1);
+    background: rgba(26,26,26,0.5);
+    transition: all 0.4s ease;
+  }
+  .about-item:hover {
+    border-color: rgba(212,168,67,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .about-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+  }
+  .about-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .about-item p {
+    font-size: 0.85rem; font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 1.7;
+  }
+
+  /* ========== MENU ========== */
+  .menu { background: var(--black); }
+
+  .menu-categories {
+    display: flex; justify-content: center; gap: 1rem;
+    flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .menu-tab {
+    padding: 0.6rem 1.8rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem; font-weight: 300;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--cream-dim);
+    border: 1px solid rgba(212,168,67,0.15);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    color: var(--black);
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .menu-section { max-width: 900px; margin: 0 auto; }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  .menu-panel-header {
+    text-align: center; margin-bottom: 2.5rem;
+  }
+  .menu-panel-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .menu-panel-header p {
+    font-size: 0.85rem; color: var(--cream-dim); font-weight: 300;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(212,168,67,0.08);
+    border: 1px solid rgba(212,168,67,0.08);
+  }
+  .menu-item {
+    background: var(--black);
+    padding: 1.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem;
+    transition: background 0.3s ease;
+  }
+  .menu-item:hover {
+    background: var(--black-card);
+  }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400;
+    color: var(--white);
+  }
+  .menu-item-desc {
+    font-size: 0.78rem; font-weight: 300;
+    color: var(--cream-dim);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+  .menu-item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .menu-formulas {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px; margin-left: auto; margin-right: auto;
+    margin-top: 3rem;
+  }
+  .formula-card {
+    border: 1px solid rgba(212,168,67,0.15);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: var(--black-soft);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .formula-card:hover::before { opacity: 1; }
+  .formula-card:hover {
+    border-color: rgba(212,168,67,0.35);
+    transform: translateY(-3px);
+  }
+  .formula-card.featured {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.05);
+  }
+  .formula-card.featured::before { opacity: 1; }
+  .formula-label {
+    font-size: 0.7rem; font-weight: 300;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .formula-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--white);
+  }
+  .formula-price span { font-size: 1rem; color: var(--cream-dim); }
+  .formula-desc {
+    font-size: 0.8rem; font-weight: 300;
+    color: var(--cream-dim);
+    margin-top: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* ========== GALLERY ========== */
+  .gallery {
+    background: var(--black-soft);
+    padding-bottom: 5rem;
+  }
+  .gallery-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .gallery-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    filter: brightness(0.85);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(1);
+  }
+  .gallery-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    border: 1px solid rgba(212,168,67,0);
+    transition: border-color 0.4s ease;
+    pointer-events: none;
+  }
+  .gallery-item:hover::after {
+    border-color: rgba(212,168,67,0.4);
+  }
+
+  /* ========== CONTACT ========== */
+  .contact {
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(212,168,67,0.05) 0%, transparent 50%),
+      var(--black);
+  }
+  .contact-grid {
+    max-width: 800px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .contact-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .contact-block p {
+    font-size: 0.9rem; font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 2;
+  }
+  .contact-block a {
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(212,168,67,0.3);
+    transition: all 0.3s ease;
+  }
+  .contact-block a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(212,168,67,0.1);
+    background: var(--black);
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  footer p {
+    font-size: 0.75rem; font-weight: 300;
+    color: var(--cream-dim);
+    letter-spacing: 1px;
+  }
+  .footer-social {
+    display: flex; justify-content: center; gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .footer-social a {
+    color: var(--cream-dim);
+    text-decoration: none;
+    font-size: 0.8rem; font-weight: 300;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+  }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* ========== SCROLL ANIMATIONS ========== */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      padding: 2rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+    }
+    .nav-toggle { display: flex; }
+
+    .about-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-formulas { grid-template-columns: 1fr; max-width: 320px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; text-align: center; }
+
+    section { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-icon"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">Indian <span>Masala</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Notre histoire</a></li>
+    <li><a href="#menu">La carte</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Lille — 59800</div>
+    <h1>Indian <em>Masala</em></h1>
+    <p class="hero-sub">Saveurs authentiques de l'Inde — Curry, tandoor &amp; naan frais</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-primary">Découvrir la carte</a>
+      <a href="https://www.instagram.com/indian.masala59" target="_blank" class="btn btn-outline">Instagram</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label reveal">Notre univers</div>
+  <h2 class="section-title reveal">L'Inde à Lille</h2>
+  <div class="gold-line reveal"></div>
+  <p class="section-subtitle reveal">Des recettes transmises de génération en génération, préparées avec des épices fraîches et un savoir-faire tandoor authentique.</p>
+
+  <div class="about-grid">
+    <div class="about-item reveal">
+      <div class="about-icon">🫓</div>
+      <h3>Naan Frais</h3>
+      <p>Pétri et cuit au tandoor devant vous, garni selon vos envies.</p>
+    </div>
+    <div class="about-item reveal">
+      <div class="about-icon">🍛</div>
+      <h3>Curry Maison</h3>
+      <p>8 recettes signature mijotées avec des épices importées d'Inde.</p>
+    </div>
+    <div class="about-item reveal">
+      <div class="about-icon">🌶️</div>
+      <h3>Épices Nobles</h3>
+      <p>Cardamome, cannelle, curcuma — chaque plat est un voyage sensoriel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section-label reveal">La carte</div>
+  <h2 class="section-title reveal">Notre Menu</h2>
+  <div class="gold-line reveal"></div>
+  <p class="section-subtitle reveal">Protéine au choix : bœuf, poulet ou veggie</p>
+
+  <div class="menu-categories reveal">
+    <button class="menu-tab active" onclick="showPanel('naans')">Naans</button>
+    <button class="menu-tab" onclick="showPanel('entrees')">Entrées & Extras</button>
+    <button class="menu-tab" onclick="showPanel('assiettes')">Assiettes</button>
+  </div>
+
+  <div class="menu-section">
+
+    <!-- NAANS -->
+    <div class="menu-panel active" id="panel-naans">
+      <div class="menu-panel-header">
+        <h3>Nos Naans</h3>
+        <p>6 sauces au choix : blanche, menthe, chili, mayonnaise, pickle, butter</p>
+      </div>
+      <div class="menu-formulas" style="margin-top:0; margin-bottom: 2rem;">
+        <div class="formula-card">
+          <div class="formula-label">Naan seule</div>
+          <div class="formula-price">5<span>,00€</span></div>
+          <p class="formula-desc">Naan fraîche garnie<br>avec sauce au choix</p>
+        </div>
+        <div class="formula-card featured">
+          <div class="formula-label">Menu</div>
+          <div class="formula-price">7<span>,50€</span></div>
+          <p class="formula-desc">Naan + frites<br>+ boisson 33cl</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTRÉES -->
+    <div class="menu-panel" id="panel-entrees">
+      <div class="menu-panel-header">
+        <h3>Entrées &amp; Extras</h3>
+        <p>Des bouchées savoureuses pour commencer le voyage</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Poulet Tandori</div>
+            <div class="menu-item-desc">Mariné aux épices, cuit au tandoor</div>
+          </div>
+          <div class="menu-item-price">3,00€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Seekh Kebab</div>
+            <div class="menu-item-desc">Brochettes épicées grillées</div>
+          </div>
+          <div class="menu-item-price">3,00€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Samossa</div>
+            <div class="menu-item-desc">Feuilleté farci aux épices</div>
+          </div>
+          <div class="menu-item-price">2,50€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Baingan Pakora</div>
+            <div class="menu-item-desc">Beignets d'aubergine croustillants</div>
+          </div>
+          <div class="menu-item-price">2,00€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Naan au Fromage</div>
+          </div>
+          <div class="menu-item-price">2,00€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Naan à l'Ail</div>
+          </div>
+          <div class="menu-item-price">2,00€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Naan Nature</div>
+          </div>
+          <div class="menu-item-price">1,50€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Riz ou Frites</div>
+          </div>
+          <div class="menu-item-price">2,00€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Dessert du Moment</div>
+          </div>
+          <div class="menu-item-price">3,00€</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Boisson 33cl</div>
+          </div>
+          <div class="menu-item-price">1,50€</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSIETTES -->
+    <div class="menu-panel" id="panel-assiettes">
+      <div class="menu-panel-header">
+        <h3>Nos Assiettes</h3>
+        <p>Viande au choix : poulet ou bœuf — Accompagnement : riz basmati ou frites</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Curry</div>
+            <div class="menu-item-desc">Mijoté dans une sauce parfumée aux tomates, oignons et coriandre</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Masala</div>
+            <div class="menu-item-desc">Mariné dans une sauce aux épices légèrement citronnée — spécialité du chef</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Korma</div>
+            <div class="menu-item-desc">Amandes et noix de cajou dans une sauce crème fraîche aux épices</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Biryani</div>
+            <div class="menu-item-desc">Riz basmati parfumé aux épices et herbes fraîches</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Palak Panir</div>
+            <div class="menu-item-desc">Préparé avec de l'ail, de la crème et des épinards</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Dal</div>
+            <div class="menu-item-desc">Curry de lentilles onctueux</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Butter</div>
+            <div class="menu-item-desc">Tomates et oignons relevés au gingembre, crème fraîche et noix de cajou</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Curry de Légumes</div>
+            <div class="menu-item-desc">Un savoureux mélange de légumes de saison préparés au curry</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-formulas">
+        <div class="formula-card">
+          <div class="formula-label">Assiette seule</div>
+          <div class="formula-price">9<span>,00€</span></div>
+          <p class="formula-desc">Plat + riz basmati<br>ou frites</p>
+        </div>
+        <div class="formula-card featured">
+          <div class="formula-label">Assiette + Naan</div>
+          <div class="formula-price">10<span>,00€</span></div>
+          <p class="formula-desc">Plat + accompagnement<br>+ naan au fromage</p>
+        </div>
+        <div class="formula-card">
+          <div class="formula-label">Menu complet</div>
+          <div class="formula-price">11<span>,50€</span></div>
+          <p class="formula-desc">Plat + naan fromage<br>+ boisson 33cl</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-label reveal">Nos créations</div>
+  <h2 class="section-title reveal">Galerie</h2>
+  <div class="gold-line reveal"></div>
+  <p class="section-subtitle reveal">Chaque plat est une œuvre préparée avec passion</p>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6777.jpeg" alt="Baingan Pakora" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6776.jpeg" alt="Palak Panir" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6774.jpeg" alt="Korma avec riz basmati" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6773.jpeg" alt="Vue d'ensemble des plats" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6772.jpeg" alt="Korma" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6771.jpeg" alt="Butter Chicken" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6770.jpeg" alt="Curry" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6769.jpeg" alt="Biryani" loading="lazy"></div>
+    <div class="gallery-item"><img src="/mnt/user-data/uploads/IMG_6775.png" alt="Poulet Tandori" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label reveal">Nous trouver</div>
+  <h2 class="section-title reveal">Contact</h2>
+  <div class="gold-line reveal"></div>
+
+  <div class="contact-grid reveal">
+    <div class="contact-block">
+      <h3>Adresse</h3>
+      <p>
+        37 rue d'Amiens<br>
+        59800 Lille, France
+      </p>
+    </div>
+    <div class="contact-block">
+      <h3>Réseaux</h3>
+      <p>
+        Instagram : <a href="https://www.instagram.com/indian.masala59" target="_blank">@indian.masala59</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">INDIAN MASALA</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/indian.masala59" target="_blank">Instagram</a>
+  </div>
+  <p>&copy; 2026 Indian Masala — Lille. Tous droits réservés.</p>
+</footer>
+
+<script>
+  // Preloader
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 600);
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Menu tabs
+  function showPanel(id) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Close mobile nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
